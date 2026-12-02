@@ -535,6 +535,36 @@ body #adminMenu .sn-tag{background:rgba(16,185,129,.14);color:#047857}
 @media (max-width:560px){.rmadm .atur{padding:18px 16px;border-radius:18px}.rmadm .rmcus{margin-left:0}.rmadm .rmacts .rmlink:last-child{margin-left:0}.rmadm .rmli{align-items:flex-start}}
 </style>
 <script>
+/* ===== Versi GitHub Pages: pengganti google.script.run =====
+   Semua panggilan ke backend dikirim ke Web App Apps Script (doPost di Code.gs).
+   Isi URL_API dengan URL deployment Web App yang berakhiran /exec. */
+(function(){
+  var URL_API = 'GANTI_DENGAN_URL_WEB_APP/exec';
+  function panggil(fn, args, ok, gagal){
+    fetch(URL_API, {
+      method: 'POST', redirect: 'follow',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},   // tanpa preflight CORS
+      body: JSON.stringify({fn: fn, args: args})
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.s === 1){ if(ok) ok(d.r); }
+      else if(gagal){ gagal(new Error((d && d.e) || 'Server error')); }
+    })
+    .catch(function(e){ if(gagal) gagal(e); });
+  }
+  function rantai(ok, gagal){
+    return new Proxy({}, {get: function(_, n){
+      if(n === 'withSuccessHandler') return function(f){ return rantai(f, gagal); };
+      if(n === 'withFailureHandler') return function(f){ return rantai(ok, f); };
+      if(typeof n !== 'string') return undefined;
+      return function(){ panggil(n, Array.prototype.slice.call(arguments), ok, gagal); };
+    }});
+  }
+  window.google = {script: {run: rantai(null, null)}};
+})();
+</script>
+<script>
 /* Tema musim otomatis: Des-Feb Fuyu, Mar-Mei Haru, Jun-Agu Natsu, Sep-Nov Aki (cek ulang tiap jam & saat tab dibuka lagi) */
 function setMusim(m){ if(!m){ var b=new Date().getMonth(); m=(b===11||b<2)?'fuyu':b<5?'haru':b<8?'natsu':'aki'; } document.documentElement.setAttribute('data-musim',m); if(window.fxMusim) window.fxMusim(m); }
 setMusim(); setInterval(setMusim,3600000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) setMusim(); });
