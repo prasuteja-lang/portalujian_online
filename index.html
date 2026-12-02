@@ -563,7 +563,7 @@ body #adminMenu .sn-tag{background:rgba(16,185,129,.14);color:#047857}
    Semua panggilan ke backend dikirim ke Web App Apps Script (doPost di Code.gs).
    Isi URL_API dengan URL deployment Web App yang berakhiran /exec. */
 (function(){
-  var URL_API = 'GANTI_DENGAN_URL_WEB_APP/exec';
+  var URL_API = 'https://script.google.com/macros/s/AKfycbxUNwInC-HIk5soOklGMyJIhpo-iDUjDCzj8GaC9DDG6Z02Xwoj5YUP_Zx61SqD1LmN/exec';
   function galat(pesan){ var e = new Error(pesan); e.tampil = true; return e; }
   window.pesanGalat = function(e){
     return (e && e.tampil && e.message) ? e.message : 'Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.';
