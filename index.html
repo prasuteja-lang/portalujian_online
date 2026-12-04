@@ -820,6 +820,42 @@ setMusim(); setInterval(setMusim,3600000); document.addEventListener('visibility
 <div id="dlg" class="dlg" hidden role="alertdialog"><div class="box"><h3 id="dt"></h3><p id="dm"></p><div class="dbtn" id="db"></div></div></div>
 
 <script>
+/* ===== Jembatan ke Apps Script =====
+   Dipakai hanya bila index ini dibuka di luar Apps Script (mis. GitHub Pages). Di dalam Apps Script, bagian ini tidak aktif.
+   Isi API_URL dengan URL Web App portal (berakhiran /exec). */
+var API_URL = 'GANTI_DENGAN_URL_WEB_APP_PORTAL';
+(function(){
+  if (typeof google !== 'undefined' && google.script && google.script.run) return;
+  var siap = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[^\/]+\/exec/.test(API_URL);
+  function buat(ok, gagal){
+    return new Proxy({}, { get: function(_, nama){
+      if (nama === 'withSuccessHandler') return function(f){ return buat(f, gagal); };
+      if (nama === 'withFailureHandler') return function(f){ return buat(ok, f); };
+      if (nama === 'withUserObject') return function(){ return buat(ok, gagal); };
+      if (typeof nama !== 'string') return undefined;
+      return function(){
+        var args = Array.prototype.slice.call(arguments);
+        function rusak(e){ if (gagal) gagal(e); else if (window.console) console.error(e); }
+        if (!siap) { rusak(new Error('API_URL belum diisi di index.html.')); return; }
+        fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: nama, args: args }) })
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if (j && j.ok) { if (ok) ok(j.data === undefined ? null : j.data); }
+            else rusak(new Error((j && j.error) || 'Server menolak permintaan.'));
+          })
+          .catch(rusak);
+      };
+    } });
+  }
+  window.google = { script: { run: buat(null, null) } };
+  if (!siap) document.addEventListener('DOMContentLoaded', function(){
+    var b = document.createElement('div');
+    b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;padding:10px 16px;background:#B3261E;color:#fff;font:600 14px system-ui,sans-serif;text-align:center';
+    b.textContent = 'API_URL belum diisi: buka index.html, cari API_URL, lalu tempel URL Web App portal (…/exec).';
+    document.body.appendChild(b);
+  });
+})();
+
 var $ = function(id){return document.getElementById(id)};
 
 // Foto latar sendiri (opsional): isi dengan alamat gambar. Contoh dari Google Drive (file dibagikan "siapa saja yang memiliki link"):
