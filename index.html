@@ -3,6 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ujian Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -549,6 +550,16 @@ body #adminMenu .sn-tag{background:rgba(16,185,129,.14);color:#047857}
 #akun .ak-pw{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;word-break:break-all}
 #akun .ak-hash{color:var(--muted);font-size:.85rem;font-style:italic}
 #akun .kor-tools{margin-bottom:14px}
+
+/* ----- HP: header ringkas supaya tombol tidak berdesakan ----- */
+@media (max-width:640px){
+  .bar{padding:10px 14px;gap:8px;flex-wrap:nowrap}
+  .brand{font-size:1rem;gap:8px;min-width:0;white-space:nowrap}
+  .brand .hanko{width:28px;height:28px;font-size:.9rem;flex:none}
+  .who{gap:8px;font-size:.85rem;flex:none}
+  .who>span{display:none}
+  .out{padding:7px 12px;font-size:.85rem;white-space:nowrap}
+}
 </style>
 <script>
 /* Tema musim otomatis: Des-Feb Fuyu, Mar-Mei Haru, Jun-Agu Natsu, Sep-Nov Aki (cek ulang tiap jam & saat tab dibuka lagi) */
