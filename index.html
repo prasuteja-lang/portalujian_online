@@ -823,7 +823,7 @@ setMusim(); setInterval(setMusim,3600000); document.addEventListener('visibility
 /* ===== Jembatan ke Apps Script =====
    Dipakai hanya bila index ini dibuka di luar Apps Script (mis. GitHub Pages). Di dalam Apps Script, bagian ini tidak aktif.
    Isi API_URL dengan URL Web App portal (berakhiran /exec). */
-var API_URL = 'GANTI_DENGAN_URL_WEB_APP_PORTAL';
+var API_URL = 'https://script.google.com/macros/s/AKfycbxUNwInC-HIk5soOklGMyJIhpo-iDUjDCzj8GaC9DDG6Z02Xwoj5YUP_Zx61SqD1LmN/exec';
 (function(){
   if (typeof google !== 'undefined' && google.script && google.script.run) return;
   var siap = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[^\/]+\/exec/.test(API_URL);
