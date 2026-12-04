@@ -591,6 +591,7 @@ setMusim(); setInterval(setMusim,3600000); document.addEventListener('visibility
       </div>
       <label class="ingat"><input type="checkbox" id="ingat" checked> Ingat akun di perangkat ini</label>
       <button class="btn" id="btnLogin">Masuk</button>
+      <p id="verTag" style="margin:14px 0 0;text-align:center;font-size:.72rem;color:var(--muted);opacity:.7"></p>
     </div>
   </div>
 </section>
@@ -837,17 +838,22 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxUNwInC-HIk5soOklGMyJIhp
         var args = Array.prototype.slice.call(arguments);
         function rusak(e){ if (gagal) gagal(e); else if (window.console) console.error(e); }
         if (!siap) { rusak(new Error('API_URL belum diisi di index.html.')); return; }
-        fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: nama, args: args }) })
-          .then(function(r){ return r.json(); })
+        fetch(API_URL, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: nama, args: args }) })
+          .then(function(r){
+            return r.text().then(function(tx){
+              var j; try { j = JSON.parse(tx); } catch (x) { var e = new Error('balasan server bukan JSON, HTTP ' + r.status + '. Cek URL Web App dan akses deployment "Anyone"'); e.tetap = 1; throw e; }
+              return j;
+            });
+          })
           .then(function(j){
             if (j && j.ok) { if (ok) ok(j.data === undefined ? null : j.data); }
-            else rusak(new Error((j && j.error) || 'Server menolak permintaan.'));
+            else rusak(new Error((j && j.error) || 'server menolak permintaan'));
           })
-          .catch(rusak);
+          .catch(function(e){ rusak(e && e.tetap ? e : new Error('tidak bisa menghubungi server: ' + ((e && e.message) || e))); });
       };
     } });
   }
-  window.google = { script: { run: buat(null, null) } };
+  window.google = { script: { run: buat(null, null) } }; window.__bridge = 1;
   if (!siap) document.addEventListener('DOMContentLoaded', function(){
     var b = document.createElement('div');
     b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;padding:10px 16px;background:#B3261E;color:#fff;font:600 14px system-ui,sans-serif;text-align:center';
@@ -903,7 +909,7 @@ function riwMasuk(u){
       token=r.token; try{ sessionStorage.setItem('tk',token); }catch(e){}
       riwSimpan(r.user,r.ingat); loadHome();
     })
-    .withFailureHandler(function(){ tombol.forEach(function(b){b.disabled=false}); showErr('Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.'); })
+    .withFailureHandler(function(){ tombol.forEach(function(b){b.disabled=false}); showErr(gagalTerhubung(arguments[0])); })
     .loginIngat(x.r);
 }
 document.addEventListener('click',function(e){
@@ -914,6 +920,8 @@ function show(id){ if(id==='login') riwRender(); $('login').hidden = id!=='login
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
 
 function showErr(t){ var e=$('err'); e.textContent=t; e.hidden=!t; }
+function gagalTerhubung(e){ var m=e&&e.message?String(e.message):''; return 'Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.'+(m?' ('+m+')':''); }
+var BUILD='2026-12-04-c'; try{ $('verTag').textContent='v'+BUILD+((typeof API_URL!=='undefined'&&window.__bridge)?' · jembatan':''); console.log('Portal build',BUILD); }catch(x){}
 
 function doLogin(){
   var b=$('btnLogin'); showErr('');
@@ -928,7 +936,7 @@ function doLogin(){
     })
     .withFailureHandler(function(){
       b.disabled=false; b.textContent='Masuk';
-      showErr('Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.');
+      showErr(gagalTerhubung(arguments[0]));
     })
     .login($('u').value, $('p').value, $('ingat').checked);
 }
