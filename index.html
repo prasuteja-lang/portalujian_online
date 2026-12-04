@@ -3,8 +3,6 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E2A44">
 <title>Ujian Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -517,7 +515,6 @@ body #adminMenu .sn-tag{background:rgba(16,185,129,.14);color:#047857}
 .rmadm .sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(20,30,60,.3);transition:transform .2s}
 .rmadm .sw[aria-checked=true]{background:linear-gradient(120deg,#243a8a,#5b3fb0)}
 .rmadm .sw[aria-checked=true] i{transform:translateX(22px)}
-.rmadm .sw::after{content:none}
 .rmadm .sw[disabled]{opacity:.5;cursor:not-allowed}
 .rmadm .sw:focus-visible{outline:2px solid rgba(91,63,176,.5);outline-offset:2px}
 
@@ -536,70 +533,23 @@ body #adminMenu .sn-tag{background:rgba(16,185,129,.14);color:#047857}
 .rmadm .rmx{border-radius:12px;background:rgba(255,255,255,.75)}
 @media (max-width:560px){.rmadm .atur{padding:18px 16px;border-radius:18px}.rmadm .rmcus{margin-left:0}.rmadm .rmacts .rmlink:last-child{margin-left:0}.rmadm .rmli{align-items:flex-start}}
 
-/* ===== Login: tampilan ponsel yang lebih rapi (kartu menumpuk di atas banner) ===== */
-#login{min-height:100vh;min-height:100dvh}
-@media (max-width:820px){
-  #login{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .hero{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px;min-height:250px;
-    padding:calc(env(safe-area-inset-top,0px) + 26px) 22px 64px}
-  .tate .big{font-size:clamp(84px,25vw,116px)}
-  .tate .mini{font-size:12px;letter-spacing:.32em;margin-top:6px}
-  .tate .hanko{left:clamp(48px,14vw,70px);right:auto;bottom:-8px;width:42px;height:62px;font-size:21px}
-  .cap{margin-top:0;text-align:right;padding-bottom:4px}
-  .cap h1{font-size:clamp(1.55rem,7vw,2.1rem)}
-  .cap p{font-size:.88rem;max-width:20ch;margin-left:auto}
-  .formwrap{align-items:flex-start;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 28px);margin-top:-40px;position:relative;z-index:2}
-  .form{max-width:440px;margin:0 auto;padding:26px 22px 24px;border-radius:24px;box-shadow:0 24px 48px -28px rgba(30,42,68,.55)}
-  .form h2{font-size:1.6rem}
-  .form .sub{margin-bottom:18px}
-}
-@media (max-width:360px){
-  .hero{min-height:220px;padding-bottom:58px}
-  .cap p{display:none}
-}
+/* ----- Daftar akun ----- */
+#akun .akf{background:var(--glass);border:1px solid var(--glass-br);border-radius:22px;padding:20px 22px;margin:0 0 26px;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 1px 0 #fff,0 14px 30px -22px rgba(30,42,90,.45)}
+#akun .akg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 16px}
+#akun .akf label{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:.8rem;font-weight:700;letter-spacing:.03em;color:var(--muted)}
+#akun .akf input,#akun .kor-tools input{width:100%;padding:11px 14px;border:1px solid rgba(30,42,68,.14);border-radius:12px;background:rgba(255,255,255,.8);color:var(--ink);font:inherit}
+#akun .akf input:focus,#akun .kor-tools input:focus{outline:2px solid rgba(91,63,176,.35);outline-offset:1px}
+#akun .akb{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px}
+#akun .akgo{border:0;border-radius:14px;padding:12px 26px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(120deg,#243a8a,#5b3fb0);box-shadow:0 10px 18px -10px rgba(80,60,170,.8);cursor:pointer}
+#akun .akgo[disabled]{opacity:.55;cursor:not-allowed}
+#akun .ak-acak,#akun .ak-eye{border:1px solid rgba(30,42,68,.14);border-radius:999px;background:rgba(255,255,255,.8);padding:3px 11px;font:inherit;font-size:.78rem;font-weight:700;color:var(--indigo);cursor:pointer;letter-spacing:0}
+#akun .ak-acak:hover,#akun .ak-eye:hover{border-color:var(--indigo);background:#fff}
+#akun .ak-eye{margin-left:10px}
+#akun .ak-pesan{font-size:.9rem;color:var(--green);font-weight:700}#akun .ak-pesan.err{color:#B3261E}
+#akun .ak-pw{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;word-break:break-all}
+#akun .ak-hash{color:var(--muted);font-size:.85rem;font-style:italic}
+#akun .kor-tools{margin-bottom:14px}
 </style>
-<script>
-/* ===== Versi GitHub Pages: pengganti google.script.run =====
-   Semua panggilan ke backend dikirim ke Web App Apps Script (doPost di Code.gs).
-   Isi URL_API dengan URL deployment Web App yang berakhiran /exec. */
-(function(){
-  var URL_API = 'https://script.google.com/macros/s/AKfycbxUNwInC-HIk5soOklGMyJIhpo-iDUjDCzj8GaC9DDG6Z02Xwoj5YUP_Zx61SqD1LmN/exec';
-  function galat(pesan){ var e = new Error(pesan); e.tampil = true; return e; }
-  window.pesanGalat = function(e){
-    return (e && e.tampil && e.message) ? e.message : 'Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.';
-  };
-  function panggil(fn, args, ok, gagal){
-    if(!URL_API || /GANTI_DENGAN/.test(URL_API)){
-      console.error('URL_API belum diisi di Index.html');
-      if(gagal) gagal(galat('URL Web App belum diisi di Index.html (variabel URL_API). Hubungi pengajar.'));
-      return;
-    }
-    fetch(URL_API, {
-      method: 'POST', redirect: 'follow',
-      headers: {'Content-Type': 'text/plain;charset=utf-8'},   // tanpa preflight CORS
-      body: JSON.stringify({fn: fn, args: args})
-    })
-    .then(function(r){ return r.text(); })
-    .then(function(t){
-      var d;
-      try{ d = JSON.parse(t); }
-      catch(x){ throw galat('Server tidak membalas dengan benar. Pastikan Web App di-deploy "Anyone" dan sudah Deploy > Versi baru.'); }
-      if(d && d.s === 1){ if(ok) ok(d.r); }
-      else if(gagal){ gagal(galat((d && d.e) || 'Server error')); }
-    })
-    .catch(function(e){ if(gagal) gagal(e); });
-  }
-  function rantai(ok, gagal){
-    return new Proxy({}, {get: function(_, n){
-      if(n === 'withSuccessHandler') return function(f){ return rantai(f, gagal); };
-      if(n === 'withFailureHandler') return function(f){ return rantai(ok, f); };
-      if(typeof n !== 'string') return undefined;
-      return function(){ panggil(n, Array.prototype.slice.call(arguments), ok, gagal); };
-    }});
-  }
-  window.google = {script: {run: rantai(null, null)}};
-})();
-</script>
 <script>
 /* Tema musim otomatis: Des-Feb Fuyu, Mar-Mei Haru, Jun-Agu Natsu, Sep-Nov Aki (cek ulang tiap jam & saat tab dibuka lagi) */
 function setMusim(m){ if(!m){ var b=new Date().getMonth(); m=(b===11||b<2)?'fuyu':b<5?'haru':b<8?'natsu':'aki'; } document.documentElement.setAttribute('data-musim',m); if(window.fxMusim) window.fxMusim(m); }
@@ -649,7 +599,7 @@ setMusim(); setInterval(setMusim,3600000); document.addEventListener('visibility
 <section id="home" hidden>
   <header class="bar">
     <div class="brand"><span class="hanko" aria-hidden="true">試</span>Ujian Online</div>
-    <div class="who"><span>Halo, <b id="nama"></b></span><button class="out" id="btnOut">Keluar</button></div>
+    <div class="who"><span>Halo, <b id="nama"></b></span><button class="out" id="btnAkun" hidden>Daftar akun</button><button class="out" id="btnOut">Keluar</button></div>
   </header>
   <div class="banner">
     <div class="wave" aria-hidden="true"></div>
@@ -841,6 +791,32 @@ setMusim(); setInterval(setMusim,3600000); document.addEventListener('visibility
   </main>
 </section>
 
+<!-- DAFTAR AKUN (Admin) -->
+<section id="akun" hidden>
+  <header class="bar">
+    <div class="brand"><span class="hanko" aria-hidden="true">帳</span>Daftar Akun</div>
+    <div class="who"><button class="out" id="btnBackAk">&larr; Kembali</button></div>
+  </header>
+  <main>
+    <div class="sech"><h2>Tambah akun baru</h2></div>
+    <p class="hint">Akun langsung tersimpan di sheet Users dan bisa dipakai untuk masuk.</p>
+    <div class="akf">
+      <div class="akg">
+        <div><label for="akU">Username</label><input id="akU" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mis. budi01"></div>
+        <div><label for="akP">Password <button type="button" class="ak-acak" id="akAcak">buat acak</button></label><input id="akP" type="text" autocomplete="off" spellcheck="false" placeholder="min. 4 karakter"></div>
+        <div><label for="akN">Nama lengkap</label><input id="akN" type="text" autocomplete="off" placeholder="Nama siswa"></div>
+        <div><label for="akR">Role</label><input id="akR" type="text" list="akRoleList" autocomplete="off" value="siswa"><datalist id="akRoleList"></datalist></div>
+      </div>
+      <div class="akb"><button type="button" class="akgo" id="akTambah">Tambah akun</button><span class="ak-pesan" id="akPesan" role="status"></span></div>
+    </div>
+
+    <div class="sech"><h2>Akun terdaftar <span class="badge" id="akJml">0</span></h2><button class="out" id="akMuat" style="margin-left:auto">Muat ulang</button></div>
+    <p class="hint">Password disembunyikan, tekan “Tampilkan” untuk melihatnya. Ubah atau nonaktifkan akun lewat sheet Users.</p>
+    <div class="kor-tools"><input id="akCari" type="search" placeholder="Cari username, nama, atau role…" aria-label="Cari akun"></div>
+    <div id="akDaftar"><div class="loading">Memuat…</div></div>
+  </main>
+</section>
+
 <div id="dlg" class="dlg" hidden role="alertdialog"><div class="box"><h3 id="dt"></h3><p id="dm"></p><div class="dbtn" id="db"></div></div></div>
 
 <script>
@@ -891,14 +867,14 @@ function riwMasuk(u){
       token=r.token; try{ sessionStorage.setItem('tk',token); }catch(e){}
       riwSimpan(r.user,r.ingat); loadHome();
     })
-    .withFailureHandler(function(e){ tombol.forEach(function(b){b.disabled=false}); showErr(window.pesanGalat(e)); })
+    .withFailureHandler(function(){ tombol.forEach(function(b){b.disabled=false}); showErr('Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.'); })
     .loginIngat(x.r);
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.riwb'); if(b){ riwMasuk(b.getAttribute('data-u')); return; }
   var x=e.target.closest&&e.target.closest('.riwx'); if(x){ riwHapus(x.getAttribute('data-x')); }
 });
-function show(id){ if(id==='login') riwRender(); $('login').hidden = id!=='login'; $('home').hidden = id!=='home'; $('pantau').hidden = id!=='pantau'; $('atur').hidden = id!=='atur'; $('room').hidden = id!=='room'; $('kor').hidden = id!=='kor'; window.scrollTo(0,0); }
+function show(id){ if(id==='login') riwRender(); $('login').hidden = id!=='login'; $('home').hidden = id!=='home'; $('pantau').hidden = id!=='pantau'; $('atur').hidden = id!=='atur'; $('room').hidden = id!=='room'; $('kor').hidden = id!=='kor'; $('akun').hidden = id!=='akun'; window.scrollTo(0,0); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
 
 function showErr(t){ var e=$('err'); e.textContent=t; e.hidden=!t; }
@@ -914,9 +890,9 @@ function doLogin(){
       if($('ingat').checked) riwSimpan(r.user,r.ingat); else riwHapus(r.user.username);
       $('p').value=''; loadHome();
     })
-    .withFailureHandler(function(e){
+    .withFailureHandler(function(){
       b.disabled=false; b.textContent='Masuk';
-      showErr(window.pesanGalat(e));
+      showErr('Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.');
     })
     .login($('u').value, $('p').value, $('ingat').checked);
 }
@@ -1012,7 +988,7 @@ function pesanErr(e){ return String((e&&e.message)||e||'Gagal').replace(/^Error:
 function adminBeep(){ try{ var AC=window.AudioContext||window.webkitAudioContext,cx=new AC(),o=cx.createOscillator(); o.connect(cx.destination); o.frequency.value=880; o.start(); setTimeout(function(){ try{o.stop();cx.close();}catch(e){} },350); }catch(e){} }
 function adminInit(user){
   var isAdmin=/^admin/i.test(String(user.role||''));
-  $('adminMenu').hidden=!isAdmin;
+  $('adminMenu').hidden=!isAdmin; $('btnAkun').hidden=!isAdmin;
   if(!isAdmin){ adminStop(); return; }
   if(AD.on) return;
   AD.on=true; AD.n=-1; AD.data=null; AD.tab='k';
@@ -1261,6 +1237,64 @@ $('korDaftar').addEventListener('click',function(e){
     .adminBukaKaigo(token,tr.getAttribute('data-id'));
 });
 
+
+/* ===== Daftar akun (Admin) ===== */
+var AK=[];
+function akPesan(m,err){ var e=$('akPesan'); e.textContent=m||''; e.className='ak-pesan'+(err?' err':''); }
+function akRoleList(){
+  var set={}; ['siswa','joycare','joybridge','joyserve','admin'].forEach(function(r){ set[r]=1; }); AK.forEach(function(a){ if(a.r) set[a.r]=1; });
+  $('akRoleList').innerHTML=Object.keys(set).map(function(r){ return '<option value="'+esc(r)+'"></option>'; }).join('');
+}
+function akGambar(){
+  var q=($('akCari').value||'').trim().toLowerCase();
+  $('akJml').textContent=AK.length;
+  var baris=[]; AK.forEach(function(a,i){ if(!q||(a.u+' '+a.n+' '+a.r).toLowerCase().indexOf(q)>-1) baris.push([a,i]); });
+  if(!baris.length){ $('akDaftar').innerHTML='<div class="kosong">'+(AK.length?'Tidak ada akun yang cocok.':'Belum ada akun.')+'</div>'; return; }
+  $('akDaftar').innerHTML='<div class="kor-wrap"><table class="kor-t"><thead><tr><th>Username</th><th>Password</th><th>Nama</th><th>Role</th><th>Status</th></tr></thead><tbody>'+baris.map(function(b){
+    var a=b[0], i=b[1];
+    var pw=a.hash?'<span class="ak-hash">tersimpan terenkripsi</span>':'<span class="ak-pw" data-i="'+i+'">••••••</span><button type="button" class="ak-eye" data-i="'+i+'">Tampilkan</button>';
+    var aktif=!/^nonaktif/i.test(a.s);
+    return '<tr><td><b>'+esc(a.u)+'</b></td><td>'+pw+'</td><td>'+esc(a.n)+'</td><td>'+esc(a.r)+'</td><td><span class="chip '+(aktif?'fin':'off')+'">'+(aktif?'Aktif':'Nonaktif')+'</span></td></tr>';
+  }).join('')+'</tbody></table></div>';
+}
+function akMuat(){
+  $('akDaftar').innerHTML='<div class="loading">Memuat…</div>';
+  var b=$('akMuat'); b.disabled=true;
+  google.script.run
+    .withSuccessHandler(function(d){ b.disabled=false; AK=d||[]; akRoleList(); akGambar(); })
+    .withFailureHandler(function(e){ b.disabled=false; $('akDaftar').innerHTML='<div class="kosong">Gagal memuat: '+esc(e.message)+'</div>'; })
+    .adminAkunDaftar(token);
+}
+$('btnAkun').addEventListener('click',function(){ show('akun'); akPesan(''); akMuat(); });
+$('btnBackAk').addEventListener('click',function(){ show('home'); segarHome(); });
+$('akMuat').addEventListener('click',akMuat);
+$('akCari').addEventListener('input',akGambar);
+$('akDaftar').addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.ak-eye'); if(!b) return;
+  var s=document.querySelector('.ak-pw[data-i="'+b.getAttribute('data-i')+'"]'); if(!s) return;
+  var buka=b.textContent==='Tampilkan';
+  s.textContent=buka?AK[Number(b.getAttribute('data-i'))].p:'••••••'; b.textContent=buka?'Sembunyikan':'Tampilkan';
+});
+$('akAcak').addEventListener('click',function(){
+  var s='abcdefghjkmnpqrstuvwxyz23456789', o='';   // tanpa karakter yang mirip (l, 1, i, o, 0)
+  try{ var a=new Uint32Array(8); crypto.getRandomValues(a); for(var i=0;i<8;i++) o+=s[a[i]%s.length]; }catch(x){ for(var j=0;j<8;j++) o+=s[Math.floor(Math.random()*s.length)]; }
+  $('akP').value=o;
+});
+$('akTambah').addEventListener('click',function(){
+  var d={u:$('akU').value.trim(),p:$('akP').value,n:$('akN').value.trim(),r:$('akR').value.trim()||'siswa'};
+  akPesan('');
+  if(!d.u||!d.p||!d.n){ akPesan('Isi username, password, dan nama lengkap.',1); return; }
+  var b=$('akTambah'); b.disabled=true; b.textContent='Menyimpan…';
+  google.script.run
+    .withSuccessHandler(function(r){
+      b.disabled=false; b.textContent='Tambah akun';
+      AK.unshift(r.akun); akRoleList(); akGambar();
+      akPesan('Akun “'+r.akun.u+'” berhasil ditambahkan.');
+      $('akU').value=''; $('akP').value=''; $('akN').value=''; $('akU').focus();
+    })
+    .withFailureHandler(function(e){ b.disabled=false; b.textContent='Tambah akun'; akPesan(e.message,1); })
+    .adminAkunTambah(token,d);
+});
 $('btnAtur').addEventListener('click',function(){ show('atur'); aturGambar(); aturMuat(); });
 $('btnBackA').addEventListener('click',function(){ show('home'); segarHome(); });
 
